@@ -556,6 +556,9 @@ static void sdcardSpi_init(const sdcardConfig_t *config, const spiPinConfig_t *s
 
     spiSetBusInstance(&sdcard.dev, config->device);
 
+    // Explicitly select the SPI mode declared for the SD card (Mode 0).
+    spiSetClkPhasePolarity(&sdcard.dev, SDCARD_SPI_MODE == SPI_MODE0_POL_LOW_EDGE_1ST);
+
     IO_t chipSelectIO;
     if (config->chipSelectTag) {
         chipSelectIO = IOGetByTag(config->chipSelectTag);
