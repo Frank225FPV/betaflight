@@ -1,0 +1,47 @@
+name: Build SpeedyBee F405 V4 (Betaflight 2026.12.1, SD SPI Mode 0)
+
+on:
+  push:
+    branches:
+      - custom/2026.12.1-sdcard-spi-mode0
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout exact source and pinned submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential curl git xz-utils python3
+
+      - name: Install the official ARM GNU toolchain
+        run: make arm_sdk_install
+
+      - name: Build SPEEDYBEEF405V4
+        run: make SPEEDYBEEF405V4_rev
+
+      - name: Generate SHA-256 checksum
+        run: |
+          ls -lh obj/*.hex
+          sha256sum obj/*.hex > obj/SHA256SUMS
+          cat obj/SHA256SUMS
+
+      - name: Upload firmware and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: Betaflight-2026.12.1-SPEEDYBEEF405V4-SPI0
+          path: |
+            obj/*.hex
+            obj/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 30
