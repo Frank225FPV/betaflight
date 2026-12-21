@@ -33,7 +33,7 @@
 #define FC_VERSION_MONTH            12
 // Set by the Makefile from a YYYY.MM.N release tag on HEAD that matches the year and month above
 #ifndef FC_VERSION_PATCH_LEVEL
-#define FC_VERSION_PATCH_LEVEL      0
+#define FC_VERSION_PATCH_LEVEL      1
 #endif
 #define FC_VERSION_SUFFIX
 
