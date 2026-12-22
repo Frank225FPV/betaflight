@@ -1,4 +1,4 @@
-name: Build SpeedyBee F405 V4 (Betaflight 2026.12.1, SD SPI Mode 0)
+name: Build SpeedyBee F405 V4 (Betaflight 2026.12.1, SD SPI Mode 0, minimal HD OSD)
 
 on:
   push:
@@ -27,8 +27,8 @@ jobs:
       - name: Install the official ARM GNU toolchain
         run: make arm_sdk_install
 
-      - name: Build SPEEDYBEEF405V4
-        run: make SPEEDYBEEF405V4_rev
+      - name: Build SPEEDYBEEF405V4 with minimal feature set
+        run: make SPEEDYBEEF405V4_rev OPTIONS="CLOUD_BUILD CORE_BUILD USE_DSHOT USE_SERIALRX USE_SERIALRX_CRSF USE_TELEMETRY USE_TELEMETRY_CRSF USE_ALTITUDE_HOLD USE_POSITION_HOLD USE_GPS USE_LED_STRIP USE_CHIRP USE_MAG USE_OSD_HD"
 
       - name: Generate SHA-256 checksum
         run: |
@@ -39,7 +39,7 @@ jobs:
       - name: Upload firmware and checksum
         uses: actions/upload-artifact@v4
         with:
-          name: Betaflight-2026.12.1-SPEEDYBEEF405V4-SPI0
+          name: Betaflight-2026.12.1-SPEEDYBEEF405V4-SPI0-MINIMAL-OSDHD
           path: |
             obj/*.hex
             obj/SHA256SUMS
